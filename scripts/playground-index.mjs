@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs'
 
+writeFileSync(new URL('../playground-dist/.nojekyll', import.meta.url), '')
 writeFileSync(new URL('../playground-dist/index.html', import.meta.url), `<!doctype html>
 <html lang="en">
   <head>

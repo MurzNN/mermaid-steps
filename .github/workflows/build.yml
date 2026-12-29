@@ -23,14 +23,14 @@ jobs:
       - run: pnpm test
       - run: pnpm run build
       - run: pnpm run build:playground
-      - run: pnpm --filter vue-mermaid-steps --filter react-mermaid-steps --filter slidev-addon-mermaid-steps pack --ignore-scripts
+      - name: Pack packages
+        run: |
+          mkdir -p artifacts
+          pnpm --filter vue-mermaid-steps --filter react-mermaid-steps --filter slidev-addon-mermaid-steps pack --ignore-scripts --pack-destination "$GITHUB_WORKSPACE/artifacts"
       - uses: actions/upload-artifact@v4
         with:
           name: mermaid-steps
-          path: |
-            packages/vue-mermaid-steps/vue-mermaid-steps-*.tgz
-            packages/react-mermaid-steps/react-mermaid-steps-*.tgz
-            packages/slidev-addon-mermaid-steps/slidev-addon-mermaid-steps-*.tgz
+          path: artifacts/*.tgz
           if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         if: github.ref_name == github.event.repository.default_branch && github.event_name != 'pull_request'
