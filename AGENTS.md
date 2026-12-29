@@ -1,28 +1,29 @@
-# vue-mermaid-steps
+# Mermaid Steps
 
-Standalone Vue 3 + TypeScript library for progressively revealing Mermaid
-diagrams. This package does not depend on the parent Slidev workspace.
+pnpm workspace for progressively revealing Mermaid diagrams. The published
+packages do not depend on a parent Slidev checkout.
 
 ## Project map
 
-- [src/MermaidSteps.vue](./src/MermaidSteps.vue): the component. Lazily
-  imports `mermaid`, renders the unchanged `diagram` (only when the source or
-  `options` values change), and applies step opacity/styles as inline
-  `!important` styles on the rendered SVG, restoring originals before reapplying.
-- [src/index.ts](./src/index.ts): default and named component exports.
-- [playground/](./playground/): standalone demo; `App.vue` contains controls,
-  preview, and usage example; `style.css` contains page styling.
-- [tests/](./tests/): Vitest + Vue Test Utils tests. Component tests mock
-  `mermaid` with an SVG fixture mirroring Mermaid's output; playground tests stub
-  the component.
-- [vite.config.js](./vite.config.js): library build and test configuration.
-- [vite.playground.config.js](./vite.playground.config.js): demo build configuration.
-- [README.md](./README.md): public API, Mermaid conventions, and deployment guide.
-- `dist/` and `playground-dist/`: generated build outputs; edit source instead.
+- [packages/mermaid-steps-core](./packages/mermaid-steps-core): private shared
+  renderer. Lazily imports `mermaid`, renders when the source or `options`
+  values change, and applies step opacity and styles as inline `!important`
+  declarations. Bundled into the Vue and React packages.
+- [packages/vue-mermaid-steps](./packages/vue-mermaid-steps): Vue 3 component.
+- [packages/react-mermaid-steps](./packages/react-mermaid-steps): React component
+  with the same props. Events are `onRendered` and `onParseError`.
+- [packages/slidev-addon-mermaid-steps](./packages/slidev-addon-mermaid-steps):
+  Slidev addon. `components/MermaidSteps.vue` is the global `<MermaidSteps>`.
+  It teleports rendering to `document.body` so slide scaling does not break
+  Mermaid's text measurement, then moves the finished SVG back.
+- [playground/shared](./playground/shared): example diagram and page CSS.
+- [playground/vue](./playground/vue) and [playground/react](./playground/react):
+  demos.
+- [README.md](./README.md): install steps and the shared diagram conventions.
 
 ## Development
 
-Run commands from this package directory, not the parent workspace:
+Run commands from the repository root:
 
 ```sh
 pnpm test
@@ -30,8 +31,10 @@ pnpm run typecheck
 pnpm run build
 pnpm run build:playground
 pnpm run dev
+pnpm run dev:react
 ```
 
 Preserve cumulative step visibility and node/edge class mappings. Custom styles
-use semicolon-separated CSS declarations without selectors or braces. When changing props,
-update related tests, README documentation, and playground controls/usage as needed.
+use semicolon-separated CSS declarations without selectors or braces. When
+changing props, update the core, both framework components, the addon
+pass-through, the tests, and the README.

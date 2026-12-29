@@ -3,16 +3,19 @@
   "git": {
     "requireBranch": "main",
     "commitMessage": "chore: release v${version}",
-    "tagName": "v${version}"
+    "tagName": "v${version}",
+    "commitArgs": ["-a"]
   },
   "npm": {
-    "publish": true,
-    "skipChecks": true,
-    "publishArgs": ["--access", "public", "--provenance"]
+    "publish": false
   },
   "github": {
     "release": true,
     "releaseName": "v${version}"
+  },
+  "hooks": {
+    "after:bump": "node scripts/sync-versions.mjs ${version} && pnpm install --lockfile-only",
+    "before:release": "pnpm -r publish --access public --no-git-checks --provenance"
   },
   "plugins": {
     "@release-it/conventional-changelog": {
