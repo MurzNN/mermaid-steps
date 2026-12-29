@@ -8,7 +8,8 @@ Mermaid v12 is loaded lazily on the client when a component mounts. The diagram
 is rendered once, unchanged; step visibility and styles are applied to the
 rendered SVG, so moving between steps does not re-render the diagram.
 
-[Live playground](https://murznn.github.io/mermaid-steps/) |
+[Vue playground](https://murznn.github.io/mermaid-steps/vue/) |
+[React playground](https://murznn.github.io/mermaid-steps/react/) |
 [GitHub repository](https://github.com/MurzNN/mermaid-steps)
 
 | Package | Use it for |
